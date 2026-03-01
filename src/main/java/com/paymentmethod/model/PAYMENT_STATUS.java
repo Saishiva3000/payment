@@ -1,7 +1,7 @@
 package com.paymentmethod.model;
 
 public enum PAYMENT_STATUS {
-    REFUND_STARTED,REFUND_SUCCESFUL,REFUND_PENDING,PENDING,SUCCESFUL,STARTED,FAILED;
+    REFUND_FAILED,REFUND_SUCCESFUL,REFUND_PENDING,PENDING,SUCCESFUL,FAILED;
      
     private static final PAYMENT_STATUS[] values = PAYMENT_STATUS.values();
     public static PAYMENT_STATUS reverse(String s){

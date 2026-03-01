@@ -29,11 +29,11 @@ public class UPIpayment extends Payment{
     
     @Override
     public boolean pay(double amount){
-        return Gateway.Upigateway();
+        return Gateway.Upigateway(amount);
     }
     @Override
     public boolean refund(double amount){
-        return Gateway.Upigateway();
+        return Gateway.Upigateway(amount);
     }
 
 }

@@ -1,7 +1,8 @@
 package com.paymentmethod.Entity;
 
+import com.paymentmethod.utils.IdGenerator;
+
 public class User {
-    private int DBuserid;
     private String UserID;
     private String UserName;
     private String email;
@@ -24,10 +25,7 @@ public class User {
         this.UserID=id;
     }
 
-    public void setDBuserID(int id){
-        this.DBuserid=id;
-    }
     public int getDBuserId(){
-        return this.DBuserid;
+        return IdGenerator.UserDBIdGenerator(this.UserID);
     }
 }

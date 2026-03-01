@@ -5,10 +5,11 @@ import java.sql.*;
 import java.time.LocalDateTime;
 import com.paymentmethod.model.PAYMENT_STATUS;
 import com.paymentmethod.utils.DateTime;
+import com.paymentmethod.utils.IdGenerator;
 import com.paymentmethod.ExceptionHandling.*;
 
 public abstract class Payment implements Paymentmethod{
-    private String PaymentID;
+    private String TransactionID;
     private double amount;
     private PAYMENT_STATUS Status;
     private String PaymentType;
@@ -23,7 +24,7 @@ public abstract class Payment implements Paymentmethod{
     }
 
     public Payment(String PaymentID , double amount , PAYMENT_STATUS status , String PaymentType , Timestamp Createdtime , Timestamp Processedtime){
-        this.PaymentID=PaymentID;
+        this.TransactionID=PaymentID;
         this.amount=amount;
         this.Status=status;
         this.PaymentType=PaymentType;
@@ -63,5 +64,17 @@ public abstract class Payment implements Paymentmethod{
 
     public Timestamp getprocessedTime(){
         return DateTime.dateTimestamp();
+    }
+
+    public void setTransactionID(String s){
+        this.TransactionID=s;
+    }
+
+    public String getTransactionID(){
+        return this.TransactionID;
+    }
+
+    public int getTransactionDbId(){
+        return IdGenerator.TransactionDbIdGenerator(this.TransactionID);
     }
 }

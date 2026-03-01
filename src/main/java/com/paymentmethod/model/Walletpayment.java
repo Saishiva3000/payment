@@ -24,11 +24,11 @@ public class Walletpayment extends Payment{
 
     @Override
     public boolean pay(double pay){
-        return Gateway.Walletgateway();
+        return Gateway.Walletgateway(pay);
     }
 
     @Override
     public boolean refund(double pay){
-        return Gateway.Walletgateway();
+        return Gateway.Walletgateway(pay);
     }
 }

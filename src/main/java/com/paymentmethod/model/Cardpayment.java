@@ -29,11 +29,11 @@ public class Cardpayment extends Payment{
     
     @Override
     public boolean pay(double amount){
-        return Gateway.Cardgateway();
+        return Gateway.Cardgateway(amount);
     }
 
     @Override
     public boolean refund(double amount){
-        return Gateway.Cardgateway();
+        return Gateway.Cardgateway(amount);
     }
 }
